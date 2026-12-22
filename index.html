@@ -1,27 +1,33 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18372d"><title>Movement Journal</title>
 <style>
-[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#182c26;font:16px/1.5 system-ui,sans-serif}button,input,textarea{font:inherit}header{background:#18372d;color:#fff;padding:38px 20px 36px;border-bottom:5px solid #d9e991}.wrap{max-width:960px;margin:auto}h1,h2,p{margin:0}h1{font:400 clamp(2.6rem,8vw,4.8rem)/1 Georgia,serif;letter-spacing:-.055em}header p{color:#d4e2d9;margin-top:12px}main{padding:22px 16px 44px}.card{background:#fff;border:1px solid #dbe3d8;border-radius:20px;padding:20px;margin-bottom:15px}h2{font:400 1.65rem Georgia,serif;margin-bottom:10px}.top,.actions,.days{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between}.actions{margin-top:14px}button,.linkbutton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:7px 12px;background:#edf2e9;color:#19382e;border:1px solid #d2dfd0;cursor:pointer;text-decoration:none}button[aria-current=date],button.primary{background:#19382e;color:#fff;border-color:#19382e}.days{display:grid;grid-template-columns:repeat(7,1fr);margin:10px 0 16px;gap:4px}.days button{flex-direction:column;padding:5px 0;min-width:0;font-size:.85rem}.days strong{font-size:1rem}.days small{font-size:.75rem}.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#edf3e8;border-radius:12px;padding:9px 11px;font-size:.86rem}.metric b{display:block;font-size:1.35rem}.muted,small{color:#4e6158}.days button[aria-current=date] small{color:#d4e2d9}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;align-items:start}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:600;font-size:.9rem}input:not([type=checkbox]),textarea{width:100%;border:1px solid #b8c9bf;border-radius:8px;padding:8px 10px;background:#fbfcfa;color:inherit;min-height:44px}textarea{resize:vertical}.checks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.checks label{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:#eef3e9;min-height:44px}.checks input{width:18px;height:18px;accent-color:#19382e}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:650}summary{cursor:pointer;font-weight:650}.spaced{margin-top:12px}.status{margin-top:10px;min-height:1.5em}.history{margin:0;padding:0;list-style:none}.history li{padding:8px 0;border-bottom:1px solid #e1e9e0;display:flex;gap:8px;align-items:center;justify-content:space-between}.history li span{overflow-wrap:anywhere}.history li:last-child{border:0}a{color:#204d3d}:focus-visible{outline:3px solid #957228;outline-offset:2px}@media(max-width:680px){.layout{display:block}header{padding-top:28px}.card{padding:15px}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#182c26;font:16px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit}header{background:#18372d;color:#fff;padding:38px 20px 36px;border-bottom:5px solid #d9e991}.wrap{max-width:960px;margin:auto}h1,h2,p{margin:0}h1{font:400 clamp(2.6rem,8vw,4.8rem)/1 Georgia,serif;letter-spacing:-.055em}header p{color:#d4e2d9;margin-top:12px}main{padding:22px 16px 44px}.card{background:#fff;border:1px solid #dbe3d8;border-radius:20px;padding:20px;margin-bottom:15px}h2{font:400 1.65rem Georgia,serif;margin-bottom:10px}.top,.actions,.days{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between}.actions{margin-top:14px}button,.linkbutton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:7px 12px;background:#edf2e9;color:#19382e;border:1px solid #d2dfd0;cursor:pointer;text-decoration:none}button[aria-current=date],button.primary{background:#19382e;color:#fff;border-color:#19382e}.days{display:grid;grid-template-columns:repeat(7,1fr);margin:10px 0 16px;gap:4px}.days button{flex-direction:column;padding:5px 0;min-width:0;font-size:.85rem}.days strong{font-size:1rem}.days small{font-size:.75rem}.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#edf3e8;border-radius:12px;padding:9px 11px;font-size:.86rem}.metric b{display:block;font-size:1.35rem}.muted,small{color:#4e6158}.days button[aria-current=date] small{color:#d4e2d9}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;align-items:start}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:600;font-size:.9rem}input:not([type=checkbox]),textarea,select{width:100%;border:1px solid #b8c9bf;border-radius:8px;padding:8px 10px;background:#fbfcfa;color:inherit;min-height:44px}textarea{resize:vertical}.checks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.checks label{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:#eef3e9;min-height:44px}.checks input{width:18px;height:18px;accent-color:#19382e}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:650}summary{cursor:pointer;font-weight:650}.spaced{margin-top:12px}.status{margin-top:10px;min-height:1.5em}.history{margin:0;padding:0;list-style:none}.history li{padding:8px 0;border-bottom:1px solid #e1e9e0;display:flex;gap:8px;align-items:center;justify-content:space-between}.history li span{overflow-wrap:anywhere}.history li:last-child{border:0}.checkin{background:#f2f6ed;border:1px solid #dbe3d8;border-radius:14px;padding:14px;margin:16px 0}.checkin legend{font-size:1.08rem}.checkin .fields{margin-top:12px}.checkin label small{display:block;font-weight:400}.win{background:#f9f8e8;border:1px solid #e3e2c3;border-radius:12px;padding:12px}.history li{align-items:start}.history-info{min-width:0;flex:1}.history-info small{display:block;margin-top:3px;overflow-wrap:anywhere}.fields input{min-width:0}.quicklink{margin-top:12px}.totals{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}a{color:#204d3d}:focus-visible{outline:3px solid #957228;outline-offset:2px}@media(max-width:680px){.layout{display:block}header{padding-top:28px}.card{padding:15px}}
 </style></head>
-<body><header><div class="wrap"><h1>Movement Journal</h1><p>Hareket, toparlanma ve beden farkındalığı günlüğü</p></div></header>
+<body><header><div class="wrap"><h1>Movement Journal</h1><p>Hareket, toparlanma ve beden farkındalığı günlüğü</p><a class="linkbutton quicklink" href="#entry-title">Antrenman sonrası check-in</a></div></header>
 <main class="wrap">
 <section class="card" aria-labelledby="week-title"><div class="top"><h2 id="week-title">Bu hafta</h2><div class="actions" style="margin:0"><button id="prev" aria-label="Önceki hafta">‹</button><button id="today">Bugün</button><button id="next" aria-label="Sonraki hafta">›</button></div></div><p id="range" class="muted"></p><div id="days" class="days"></div><div class="totals" id="totals"></div><p class="muted spaced">Haftalık hedefler esnek. Günleri programına göre seç.</p></section>
 <div class="layout"><section class="card" aria-labelledby="entry-title"><h2 id="entry-title">Günlük kayıt</h2><label for="date">Kayıt tarihi</label><input type="date" id="date" min="1900-01-01" max="9999-12-31" required>
-<form id="entry" class="spaced"><fieldset><legend>Bugün ne yaptın?</legend><div class="checks"><label><input type="checkbox" name="gym"> Salon</label><label><input type="checkbox" name="swim"> Yüzme</label><label><input type="checkbox" name="yoga"> Yoga</label><label><input type="checkbox" name="walk"> Yürüyüş</label><label><input type="checkbox" name="mobility"> Mobilite</label></div></fieldset>
-<div class="fields">
+<form id="entry" class="spaced"><fieldset><legend>Bugün ne yaptın?</legend><div class="checks"><label><input type="checkbox" name="pilates"> Pilates</label><label><input type="checkbox" name="pole"> Pole dance</label><label><input type="checkbox" name="gym"> Salon</label><label><input type="checkbox" name="swim"> Yüzme</label><label><input type="checkbox" name="yoga"> Yoga</label><label><input type="checkbox" name="walk"> Yürüyüş</label><label><input type="checkbox" name="mobility"> Mobilite</label></div></fieldset>
+<fieldset class="checkin" id="post-checkin"><legend>Antrenman sonrası check-in</legend><p class="muted">Genel efor ile belirli bir hareketteki en yoğun zorlanmayı ayrı kaydet. İstemediğin alanları boş bırakabilirsin.</p><div class="fields">
+<label>Genel efor (0–10)<input type="number" name="effort" inputmode="numeric" min="0" max="10" placeholder="0–10"><small>Tüm antrenmanın zorluğu</small></label>
+<label>Lokal bacak yorgunluğu (0–10)<input type="number" name="legFatigue" inputmode="numeric" min="0" max="10" placeholder="0–10"><small>En yoğun hissettiğin an</small></label>
+<label>Nefes nefese kalma (0–10)<input type="number" name="breathlessness" inputmode="numeric" min="0" max="10" placeholder="0–10"></label>
+<label>Mobilite zorluğu (0–10)<input type="number" name="mobilityDifficulty" inputmode="numeric" min="0" max="10" placeholder="0–10"></label>
+</div><label class="spaced">Lokal kas yorgunluğundan toparlanma<select name="recovery"><option value="">Seç (isteğe bağlı)</option><option value="1–2 dakika">1–2 dakika</option><option value="3–5 dakika">3–5 dakika</option><option value="5–15 dakika">5–15 dakika</option><option value="15 dakikadan fazla">15 dakikadan fazla</option><option value="Hâlâ yorgunum">Hâlâ yorgunum</option><option value="Yorgunluk yaşamadım">Yorgunluk yaşamadım</option></select></label>
+<label class="spaced win">✦ Personal Win of the Day<textarea name="personalWin" rows="2" maxlength="1000" placeholder="Bugün kendinle gurur duyduğun küçük veya büyük bir şey…"></textarea><small>Korktuğun bir hareket, daha rahat hissetmek, başlamak veya zamanında dinlenmek de bir kazanım.</small></label>
+<label class="spaced">Hareket ve toparlanma notu<textarea name="notes" rows="3" maxlength="3000" placeholder="Nasıl hissettin? Hangi hareket iyi geldi?"></textarea></label><div class="actions"><button class="primary" type="submit">Check-in'i kaydet</button></div><p id="quick-status" role="status" class="status muted"></p></fieldset>
+<details class="spaced"><summary>Günlük beden ve enerji notları</summary><div class="fields spaced">
 <label>Uyku (saat)<input type="number" inputmode="decimal" name="sleep" min="0" max="24" step="any" placeholder="ör. 7,5"></label>
 <label>Enerji (1–5)<input type="number" inputmode="numeric" name="energy" min="1" max="5" placeholder="5 = yüksek"></label>
 <label>Ağrı (0–10)<input type="number" inputmode="numeric" name="pain" min="0" max="10" placeholder="0 = ağrı yok"></label>
 <label>Stres (1–5)<input type="number" inputmode="numeric" name="stress" min="1" max="5" placeholder="5 = yüksek"></label>
-</div>
+</div></details>
 <details class="spaced" id="metrics"><summary>Apple Watch ve Hevy alanları</summary><div class="fields spaced">
 <label>Adım<input type="number" name="steps" inputmode="numeric" min="0"></label>
 <label>Dinlenik nabız (atım/dk)<input type="number" name="pulse" inputmode="numeric" min="1"></label>
 <label>HRV (ms)<input type="number" name="hrv" inputmode="decimal" min="0" step="any"></label>
 <label>Antrenman süresi (dk)<input type="number" name="minutes" inputmode="numeric" min="0"></label>
-<label>Antrenman zorluğu (1–10)<input type="number" name="effort" inputmode="numeric" min="1" max="10"></label>
 </div><label class="spaced">Hevy antrenman bağlantısı<input type="url" name="hevy" placeholder="https://…" maxlength="1000"></label></details>
-<label class="spaced">Hareket ve toparlanma notu<textarea name="notes" rows="3" maxlength="3000" placeholder="Nasıl hissettin? Hangi hareket iyi geldi?"></textarea></label>
 <div class="actions"><button class="primary" type="submit">Kaydet</button><button type="button" id="remove" hidden>Kaydı sil</button></div>
 </form><p id="status" class="status muted" role="status"></p></section>
 <aside><section class="card"><h2>Son kayıtlar</h2><ul id="history" class="history"></ul></section>
@@ -31,9 +37,10 @@
 <script>
 'use strict';
 const key = 'movement-journal-v1';
-const activities = {gym:'Salon', swim:'Yüzme', yoga:'Yoga', walk:'Yürüyüş', mobility:'Mobilite'};
-const goals = {gym:2, swim:1, yoga:7};
-const ranges = {sleep:[0,24], energy:[1,5], pain:[0,10], stress:[1,5], steps:[0,Infinity], pulse:[1,Infinity], hrv:[0,Infinity], minutes:[0,Infinity], effort:[1,10]};
+const activities = {pilates:'Pilates', pole:'Pole', gym:'Salon', swim:'Yüzme', yoga:'Yoga', walk:'Yürüyüş', mobility:'Mobilite'};
+const goals = {pilates:1, pole:1, gym:2, swim:1, yoga:7};
+const ranges = {sleep:[0,24], energy:[1,5], pain:[0,10], stress:[1,5], steps:[0,Infinity], pulse:[1,Infinity], hrv:[0,Infinity], minutes:[0,Infinity], effort:[0,10], legFatigue:[0,10], breathlessness:[0,10], mobilityDifficulty:[0,10]};
+const recoveries = ['','1–2 dakika','3–5 dakika','5–15 dakika','15 dakikadan fazla','Hâlâ yorgunum','Yorgunluk yaşamadım'];
 const byId = id => document.getElementById(id);
 const form = byId('entry');
 const format = new Intl.DateTimeFormat('tr-TR', {day:'numeric', month:'long', year:'numeric'});
@@ -67,7 +74,9 @@ function verifiedEntries(data) {
       if (value !== undefined) clean[name] = value;
     }
     if (typeof entry.notes !== 'string' || entry.notes.length > 3000 || typeof entry.hevy !== 'string' || entry.hevy.length > 1000 || (entry.hevy && !validLink(entry.hevy))) throw Error();
-    entries[day] = {...clean, notes:entry.notes, hevy:entry.hevy};
+    if (entry.recovery !== undefined && !recoveries.includes(entry.recovery)) throw Error();
+    if (entry.personalWin !== undefined && (typeof entry.personalWin !== 'string' || entry.personalWin.length > 1000)) throw Error();
+    entries[day] = {...clean, notes:entry.notes, hevy:entry.hevy, recovery:entry.recovery ?? '', personalWin:entry.personalWin ?? ''};
   }
   return entries;
 }
@@ -129,8 +138,9 @@ function render() {
   renderWeek();
   const entry = entries[selected] || {};
   byId('date').value = selected;
+  byId('quick-status').textContent = '';
   for (const name of Object.keys(activities)) form.elements[name].checked = entry[name] === true;
-  for (const name of [...Object.keys(ranges),'notes','hevy']) form.elements[name].value = entry[name] ?? '';
+  for (const name of [...Object.keys(ranges),'notes','hevy','recovery','personalWin']) form.elements[name].value = entry[name] ?? '';
   form.elements.hevy.setCustomValidity('');
   byId('remove').hidden = !entries[selected];
   const workout = byId('workout');
@@ -141,8 +151,16 @@ function render() {
   byId('history').replaceChildren(...(dates.length ? dates : ['']).map(day => {
     const row = document.createElement('li');
     const label = document.createElement('span');
+    label.className = 'history-info';
     label.textContent = day ? Object.keys(activities).filter(name => entries[day][name]).map(name => activities[name]).join(', ') || 'Toparlanma kaydı' : 'Henüz kayıt yok.';
-    if (day) row.append(makeButton(format.format(parseDay(day)), () => selectDay(day)));
+    if (day) {
+      const e = entries[day];
+      const details = [['Efor',e.effort],['Bacak',e.legFatigue],['Nefes',e.breathlessness],['Mobilite',e.mobilityDifficulty]].filter(([,v]) => v !== undefined).map(([name,v]) => `${name} ${v}/10`);
+      if (e.recovery) details.push(e.recovery);
+      if (details.length) { const summary = document.createElement('small'); summary.textContent = details.join(' · '); label.append(summary); }
+      if (e.personalWin) { const win = document.createElement('small'); win.textContent = '✦ ' + e.personalWin; label.append(win); }
+      row.append(makeButton(format.format(parseDay(day)), () => selectDay(day)));
+    }
     row.append(label);
     return row;
   }));
@@ -158,13 +176,15 @@ function selectDay(day) {
   byId('status').textContent = '';
   render();
 }
-form.addEventListener('input', () => { dirty = true; form.elements.hevy.setCustomValidity(''); });
+form.addEventListener('input', () => { byId('quick-status').textContent = ''; dirty = true; form.elements.hevy.setCustomValidity(''); });
 form.addEventListener('submit', event => {
   event.preventDefault();
   const data = Object.fromEntries(Object.keys(activities).map(name => [name,form.elements[name].checked]));
   for (const name of Object.keys(ranges)) {
     if (form.elements[name].value !== '') data[name] = form.elements[name].valueAsNumber;
   }
+  data.recovery = form.elements.recovery.value;
+  data.personalWin = form.elements.personalWin.value.trim();
   data.notes = form.elements.notes.value.trim();
   data.hevy = form.elements.hevy.value.trim();
   if (data.hevy && !validLink(data.hevy)) {
@@ -174,13 +194,16 @@ form.addEventListener('submit', event => {
   }
   if (readFailed || !save({...entries,[selected]:data})) {
     byId('status').textContent = 'Kayıt saklanamadı. Tarayıcı depolamasını kontrol et veya geçerli bir yedek yükle.';
+    byId('quick-status').textContent = byId('status').textContent;
     return;
   }
   dirty = false;
   render();
   byId('status').textContent = 'Kayıt kaydedildi.';
+  byId('quick-status').textContent = 'Check-in kaydedildi.';
 });
 byId('remove').addEventListener('click', () => {
+  if (readFailed) return;
   if (!confirm(format.format(parseDay(selected)) + ' tarihli kayıt silinsin mi?')) return;
   const next = {...entries};
   delete next[selected];
